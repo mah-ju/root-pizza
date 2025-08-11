@@ -1,0 +1,45 @@
+services:
+  pizza_db:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres_user
+      POSTGRES_PASSWORD: your_secret
+      POSTGRES_DB: pizza_db
+    volumes:
+      - pizza_pg_data:/var/lib/postgresql/data
+    ports:
+      - "5436:5432"
+
+  pizza_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pizza_app
+    working_dir: /usr/src/app
+    volumes:
+      - .:/usr/src/app
+    ports:
+      - 3004:3000
+    environment:
+      - DATABASE_URL=postgresql://postgres_user:your_secret@pizza_db:5432/pizza_db
+    depends_on:
+      - pizza_db
+  studio:
+    build:
+     context: .
+     dockerfile: Dockerfile
+    container_name: prsm-studio
+    working_dir: /usr/src/app
+    volumes:
+      - .:/usr/src/app
+    command: npx prisma studio --port 5555 --browser none
+    ports:
+      - "5555:5555"
+    environment:
+      - DATABASE_URL=postgresql://postgres_user:your_secret@pizza_db:5432/pizza_db
+    depends_on:
+      - pizza_db
+      - pizza_api
+
+volumes:
+  pizza_pg_data:

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c90025;
+  --color-secondary: #f54927;
+  --color-text-light: #ffffff;
+  --color-text-dark: #1a1a1a;
+  --color-bg-light: #FEEBE7;
+   
+
+}
+
+body {
+  background: var(--color-bg-light);
+  color: var(--color-text-dark);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav li {
+  cursor: pointer;
+  font-family: var(--font-poppins);
+}
+
+h1, h2 {
+font-family: var(--font-poppins);
+}
+
+button {
+  cursor: pointer;
+}
